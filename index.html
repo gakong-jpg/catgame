@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나만 없어 고양이</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="A nature-themed cat game built with HTML5 Canvas.">
+</head>
+<body>
+    <div id="app">
+        <div class="bg-glow sun-flare"></div>
+        <div class="bg-glow leafy-glow"></div>
+        
+        <div id="game-container">
+            <canvas id="gameCanvas"></canvas>
+            
+            <div id="ui-layer">
+                <!-- Main Menu -->
+                <div id="main-menu" class="glass-panel active">
+                    <div class="logo-wrapper">
+                        <h1>나만 없어 <span class="accent-text">고양이</span></h1>
+                        <div class="subtitle">모여봐요 동물의 숲속 쥐잡기</div>
+                    </div>
+                    
+                    <div class="cat-selection">
+                        <div class="cat-card selected" data-cat="mackerel">
+                            <div class="cat-icon">🐟</div>
+                            <div>고등어</div>
+                        </div>
+                        <div class="cat-card" data-cat="orange">
+                            <div class="cat-icon">🧀</div>
+                            <div>치즈</div>
+                        </div>
+                        <div class="cat-card" data-cat="calico">
+                            <div class="cat-icon">🍮</div>
+                            <div>삼색이</div>
+                        </div>
+                    </div>
+                    
+                    <div class="instructions">
+                        <div class="key">W</div><div class="key">A</div><div class="key">S</div><div class="key">D</div>
+                        <span>혹은 방향키로 이동</span>
+                        <div class="objective-info">
+                            <span class="mouse-icon">🐁</span> 쥐 먹고 커지기 &nbsp; | &nbsp; <span class="water-icon">💧</span> 물 피하기
+                        </div>
+                    </div>
+                    
+                    <button id="start-btn" class="nature-btn">
+                        <span class="btn-top">게임 시작</span>
+                        <span class="btn-bottom"></span>
+                    </button>
+                </div>
+                
+                <!-- Heads Up Display -->
+                <div id="hud" class="hud-panel hidden">
+                    <div class="stat-box score-box">
+                        <div class="stat-label">점수 SCORE</div>
+                        <div class="stat-value" id="score-val">0000</div>
+                    </div>
+                    
+                    <div class="stat-box mult-box">
+                        <div class="stat-label">배율 MULTIPLIER</div>
+                        <div class="stat-value" id="mult-val">x1</div>
+                    </div>
+
+                    <div class="stat-box lives-box">
+                        <div class="stat-label">건조함 / 체력</div>
+                        <div class="health-bar-container">
+                            <div class="health-bar-fill" id="health-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Over Screen -->
+                <div id="game-over" class="glass-panel hidden">
+                    <h2>물에 흠뻑 <span class="accent-blue">젖음! 💦</span></h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-row">
+                            <span>최종 점수</span>
+                            <span id="final-score" class="text-bold">0000</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>잡은 쥐</span>
+                            <span id="yarn-count" class="accent-text">0</span>
+                        </div>
+                    </div>
+                    
+                    <button id="restart-btn" class="nature-btn default-mt">
+                        <span class="btn-top">다시 하기</span>
+                        <span class="btn-bottom"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
